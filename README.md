@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js 블로그
 
-## Getting Started
+Next.js와 Supabase를 사용하여 만든 블로그 애플리케이션입니다.
 
-First, run the development server:
+## 🚀 주요 기능
 
+- 📝 블로그 글 작성 및 관리
+- 🌓 자동 다크모드 지원
+- 📱 반응형 디자인
+- ⚡ 실시간 데이터 업데이트
+
+## 🛠️ 기술 스택
+
+- **Frontend**: Next.js 14, React
+- **Database**: Supabase (PostgreSQL)
+- **Styling**: CSS-in-JS
+- **Deployment**: Vercel, Netlify 등
+
+## 📋 설치 및 실행
+
+### 1. 의존성 설치
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. 환경 변수 설정
+프로젝트 루트에 `.env.local` 파일을 생성하고 다음 내용을 추가하세요:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```env
+# Supabase 설정
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 환경 설정
+NODE_ENV=development
+```
 
-## Learn More
+### 3. Supabase 설정
+1. [Supabase](https://supabase.com)에서 새 프로젝트 생성
+2. SQL 편집기에서 다음 SQL 실행:
 
-To learn more about Next.js, take a look at the following resources:
+```sql
+-- posts 테이블 생성
+CREATE TABLE IF NOT EXISTS public.posts (
+    id BIGSERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    slug TEXT UNIQUE NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+-- RLS 비활성화 (개발용)
+ALTER TABLE public.posts DISABLE ROW LEVEL SECURITY;
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. 개발 서버 실행
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+## 🚀 배포
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 배포 전 체크리스트
+- [ ] 디버깅 정보 제거 ✅
+- [ ] 환경 변수 설정
+- [ ] 에러 처리 개선 ✅
+- [ ] 프로덕션 빌드 테스트
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Vercel 배포
+1. GitHub에 코드 푸시
+2. [Vercel](https://vercel.com)에서 새 프로젝트 생성
+3. 환경 변수 설정
+4. 배포
+
+### Netlify 배포
+1. GitHub에 코드 푸시
+2. [Netlify](https://netlify.com)에서 새 사이트 생성
+3. 환경 변수 설정
+4. 배포
+
+## 📁 프로젝트 구조
+
+```
+src/
+├── app/                 # Next.js App Router
+│   ├── page.js         # 메인 페이지
+│   ├── write/          # 글 작성 페이지
+│   └── posts/[slug]/   # 글 상세 페이지
+├── components/          # 재사용 가능한 컴포넌트
+├── contexts/           # React Context
+├── hooks/              # 커스텀 훅
+├── lib/                # 유틸리티 및 설정
+└── styles/             # 테마 및 스타일
+```
+
+## 🌓 테마 시스템
+
+- **자동 테마 감지**: 사용자의 시스템 설정에 따라 자동 적용
+- **수동 테마 전환**: 🌙/☀️ 버튼으로 수동 전환
+- **부드러운 전환**: 0.3초 애니메이션 효과
+
+## 🔒 보안 고려사항
+
+- Supabase RLS 정책 설정 (프로덕션용)
+- 환경 변수 보안 관리
+- 사용자 입력 검증
+
+## 📝 라이선스
+
+MIT License
+
+## 🤝 기여
+
+버그 리포트나 기능 제안은 이슈로 등록해주세요.

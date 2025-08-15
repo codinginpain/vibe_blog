@@ -1,0 +1,2 @@
+-- RLS 비활성화 (개발용)
+ALTER TABLE public.posts DISABLE ROW LEVEL SECURITY; 
